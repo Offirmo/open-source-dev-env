@@ -13,3 +13,13 @@
 ## (shared defaults = ODE 2-shell/_.profile.sh, will be sourced below once the ODE repo is cloned)
 
 if [ -f ~/work/src/x-external/off/offirmo/open-source-dev-env/2-shell/_.profile.sh ]; then . ~/work/src/x-external/off/offirmo/open-source-dev-env/2-shell/_.profile.sh; fi
+
+
+export MISE_EXPERIMENTAL=1
+
+export FORBIDDEN_KEYWORDS="
+   /Users/
+"
+
+
+export IS_OFFIRMO_DEV_ENV=1
