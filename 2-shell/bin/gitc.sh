@@ -1,4 +1,4 @@
-#! /bin/bash
+#!/usr/bin/env bash
 
 ## Clone a git repo in the appropriate folder.
 ## clones can be with ssh or https:

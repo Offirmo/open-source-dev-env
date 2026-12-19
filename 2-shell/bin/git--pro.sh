@@ -1,4 +1,4 @@
-#! /bin/bash
+#!/usr/bin/env bash
 
 if [ -z "$COMPANY_DOMAIN" ]; then
 	echo "(No COMPANY_DOMAIN, NOT setting identity)"

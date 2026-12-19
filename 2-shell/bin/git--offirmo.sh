@@ -1,4 +1,4 @@
-#! /bin/bash
+#!/usr/bin/env bash
 
 if [ "$IS_OFFIRMO_DEV_ENV" = 1 ]; then
 	git config user.email     "offirmo.net@gmail.com"

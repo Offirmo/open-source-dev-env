@@ -1,4 +1,4 @@
-#! /bin/bash
+#!/usr/bin/env bash
 ## Simulates a clean provisioning: runs every 1-provisioning/ script, in numeric order, with HOME = ./home--<os>
 ## usage: simulate-provisioning.sh [MAX_NUMBER]   (ex. 020 = stop after the 020 scripts)
 ##

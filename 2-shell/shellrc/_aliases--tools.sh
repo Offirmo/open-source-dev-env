@@ -43,6 +43,7 @@ alias ga='echo "Current git account :"; echo "   `git config --get user.name` (`
 alias gfp='git fetch && git pull --recurse-submodules'
 alias gfp2='git fetch && git pull --recurse-submodules --rebase --autostash'
 alias gpof='git push origin --force --no-verify'
+alias cdr='cd $(git rev-parse --show-toplevel)' ## https://smallsharpsoftwaretools.com/tutorials/jump-to-git-repository-root/
 
 #alias ur='CURRENT_BRANCH=`git rev-parse --abbrev-ref HEAD`; git checkout master; git pull; git checkout $CURRENT_BRANCH; git fetch origin master; git rebase origin/master'
 alias gac='git add . && git commit --message "TLDW :scream_cat:" --no-verify'

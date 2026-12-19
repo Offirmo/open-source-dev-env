@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 input=$(cat)
 
 ############################################################
@@ -17,7 +17,7 @@ DURATION_MS=$(echo "$input" | jq -r '.cost.total_duration_ms // 0')
 
 ############################################################
 ## consts
-CYAN='\033[36m'; GREEN='\033[32m'; YELLOW='\033[33m'; RED='\033[31m'; RESET='\033[0m'
+CYAN='\033[36m'; GREEN='\033[32m'; YELLOW='\033[33m'; ORANGE='\033[38;5;208m'; RED='\033[31m'; RESET='\033[0m'
 
 format_tokens() {
   awk -v n="$1" 'BEGIN {
@@ -32,10 +32,11 @@ format_tokens() {
 WINDOW_FMT=$(format_tokens "$WINDOW_SIZE")
 TOKENS_USED_FMT=$(format_tokens "$TOKENS_USED")
 
-# Pick bar color based on context usage
-if [ "$PCT" -ge 90 ]; then BAR_COLOR="$RED"
-elif [ "$PCT" -ge 70 ]; then BAR_COLOR="$YELLOW"
-else BAR_COLOR="$GREEN"; fi
+# Pick usage color: green -> yellow(20%) -> orange(30%) -> red(40%); drives bar + token count
+if [ "$PCT" -ge 40 ]; then USAGE_COLOR="$RED"
+elif [ "$PCT" -ge 30 ]; then USAGE_COLOR="$ORANGE"
+elif [ "$PCT" -ge 20 ]; then USAGE_COLOR="$YELLOW"
+else USAGE_COLOR="$GREEN"; fi
 
 FILLED=$((PCT / 10)); EMPTY=$((10 - FILLED))
 printf -v FILL "%${FILLED}s"; printf -v PAD "%${EMPTY}s"
@@ -66,5 +67,5 @@ fi
 ############################################################
 
 echo -e "⎡ 📁 ${DIR##*/}/  🌿 ${BRANCH}  📅 ${DATE_FMT}"
-echo -e "⎜ 🧠 ${CYAN}${MODEL}${RESET}  ${BAR_COLOR}${BAR}${RESET} ${TOKENS_USED_FMT}/${WINDOW_FMT} ${PCT}%   ⏱️ ${MINS}m ${SECS}s  💸 ${YELLOW}${COST_FMT}${RESET}"
+echo -e "⎜ 🧠 ${CYAN}${MODEL}${RESET}  ${USAGE_COLOR}${BAR}${RESET} ${USAGE_COLOR}${TOKENS_USED_FMT}/${WINDOW_FMT}${RESET} ${USAGE_COLOR}${PCT}%${RESET}   ⏱️ ${MINS}m ${SECS}s  💸 ${YELLOW}${COST_FMT}${RESET}"
 echo -e "⎣ 🤖💬 \"${QUIP}\""

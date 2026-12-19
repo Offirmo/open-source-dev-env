@@ -1,4 +1,4 @@
-#! /bin/bash
+#!/usr/bin/env bash
 ## Fake for a command acting outside HOME: only records the call, for review.
 ## invoked through a symlink named after the faked command, ex. fake-bin/brew -> fake-command.sh
 ## prints nothing on stdout = safe inside `$(…)` ex. `eval "$(brew shellenv)"`

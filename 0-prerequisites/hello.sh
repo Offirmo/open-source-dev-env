@@ -1,4 +1,4 @@
-#! /bin/bash
+#!/usr/bin/env bash
 ## DEMO of Shell provision script FOR TEST PURPOSE
 
 echo "#########################"
